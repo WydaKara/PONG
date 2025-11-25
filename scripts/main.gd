@@ -4,6 +4,7 @@ extends Node2D
 @onready var ball = $ball
 @onready var paddle = $paddle
 @onready var paddle2 = $paddle2
+@onready var l2d = $BallMovementLine2D
 #var score = 0
 var score_right = 0
 var score_left = 0
@@ -11,6 +12,10 @@ var score_left = 0
 var game_area_size = Vector2(1280, 720)
 
 func _process(delta: float) -> void:
+	#ball.new_ball()
+	#var test_point = [Vector2(200,300), Vector2(300,500),Vector2(1000,1000)]
+	#update_l2d(test_point)
+	
 	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()
 	if Input.is_action_just_pressed("reset"):
@@ -45,7 +50,9 @@ func _on_score_left_body_entered(body: Node2D) -> void:
 		#$ball.ballspeed = 500
 		#$ball.velocity = $ball.move_direction * $ball.ballspeed
 		#$ball.queue_free()
+		#l2d.clear_points()
 		$ball.new_ball()
+		#l2d.clear_points()
 		#$ball.ballspeed = $ball.ballspeedStart
 	pass # Replace with function body.
 
@@ -60,7 +67,9 @@ func _on_score_right_body_entered(body: Node2D) -> void:
 		#$ball.ballspeed = 500
 		
 		#$ball.queue_free()
+		#l2d.clear_points()
 		$ball.new_ball()
+		#l2d.clear_points()
 		#$ball.ballspeed = $ball.ballspeedStart
 	pass # Replace with function body.
 
@@ -69,3 +78,11 @@ func _on_ball_timer_timeout() -> void:
 	#$ball.new_ball()
 	#get_tree().reload_current_scene()
 	pass # Replace with function body.
+	
+#func update_l2d(points):
+	#l2d.clear_points()
+	#l2d.global_position = ball.global_position
+	#for point in points:
+		#var localised_point = l2d.to_local(point)
+		#l2d.add_point(localised_point)
+	pass

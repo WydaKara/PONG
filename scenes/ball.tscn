@@ -4,7 +4,7 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
 
-[node name="ball" type="CharacterBody2D"]
+[node name="ball" type="CharacterBody2D" groups=["balls"]]
 visibility_layer = 3
 collision_mask = 3
 script = ExtResource("1_7s4qf")

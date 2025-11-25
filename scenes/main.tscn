@@ -33,6 +33,7 @@ is_player_1 = true
 
 [node name="paddle2" parent="." instance=ExtResource("2_0wfyh")]
 position = Vector2(1252, 177)
+is_ai = true
 
 [node name="ball" parent="." instance=ExtResource("3_jyhfs")]
 position = Vector2(654, 360)
@@ -121,6 +122,9 @@ theme_override_font_sizes/font_size = 64
 text = "Player 2 Wins"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="BallMovementLine2D" type="Line2D" parent="."]
+visible = false
 
 [connection signal="body_entered" from="ScoreLeft" to="." method="_on_score_left_body_entered"]
 [connection signal="body_entered" from="ScoreRight" to="." method="_on_score_right_body_entered"]
